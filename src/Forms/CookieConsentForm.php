@@ -33,7 +33,20 @@ class CookieConsentForm extends Form
             }
         }
 
-        $actions = FieldList::create(FormAction::create('submitConsent', _t(__CLASS__ . '.Save', 'Save')));
+        $actions = FieldList::create(
+            FormAction::create(
+                'submitConsent',
+                _t(__CLASS__ . '.Save', 'Save selection')
+            )->addExtraClass('btn-primary'),
+            FormAction::create(
+                'acceptAll',
+                _t(__CLASS__ . '.AcceptAll', 'Accept all')
+            )->addExtraClass('btn-secondary'),
+            FormAction::create(
+                'rejectAll',
+                _t(__CLASS__ . '.RejectAll', 'Reject all')
+            )->addExtraClass('btn-secondary')
+        );
         parent::__construct($controller, $name, $fields, $actions);
     }
 
@@ -54,6 +67,43 @@ class CookieConsentForm extends Form
                 $consent = array_diff($consent, [$group]);
             }
         }
+        CookieConsent::setConsent($consent);
+
+        $form->sessionMessage(_t(__CLASS__ . '.FormMessage', 'Your preferences have been saved'), 'good');
+
+        // get redirectBack URL like in RequestHandler::redirectBack()
+        $controller = $this->getController();
+        $url = $controller->getBackURL()
+            ?: $controller->getReturnReferer()
+                ?: Director::baseURL();
+
+        // Only direct to absolute urls
+        $url = Director::absoluteURL((string) $url);
+        $url = Controller::join_links($url, '?acceptCookies=' . implode(',', CookieConsent::getConsent()));
+        return $controller->redirect($url);
+    }
+
+    public function acceptAll($data, Form $form)
+    {
+        CookieConsent::grantAll();;
+
+        $form->sessionMessage(_t(__CLASS__ . '.FormMessage', 'Your preferences have been saved'), 'good');
+
+        // get redirectBack URL like in RequestHandler::redirectBack()
+        $controller = $this->getController();
+        $url = $controller->getBackURL()
+            ?: $controller->getReturnReferer()
+                ?: Director::baseURL();
+
+        // Only direct to absolute urls
+        $url = Director::absoluteURL((string) $url);
+        $url = Controller::join_links($url, '?acceptCookies=' . implode(',', CookieConsent::getConsent()));
+        return $controller->redirect($url);
+    }
+
+    public function rejectAll($data, Form $form)
+    {
+        $consent = CookieConsent::config()->get('required_groups');
         CookieConsent::setConsent($consent);
 
         $form->sessionMessage(_t(__CLASS__ . '.FormMessage', 'Your preferences have been saved'), 'good');

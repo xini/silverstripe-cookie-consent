@@ -30,7 +30,9 @@ en:
     db_CookieConsentTitle: 'Cookie consent title'
   Innoweb\CookieConsent\Forms\CookieConsentForm:
     FormMessage: 'Your preferences have been saved'
-    Save: Save
+    Save: 'Save selection'
+    AcceptAll: 'Accept all'
+    RejectAll: 'Reject all'
   Innoweb\CookieConsent\Model\CookieDescription:
     PLURALNAME: 'Cookie descriptions'
     PLURALS:

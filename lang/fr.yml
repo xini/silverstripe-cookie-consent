@@ -30,7 +30,9 @@ fr:
     db_CookieConsentTitle: 'Titre de consentement au cookie'
   Innoweb\CookieConsent\Forms\CookieConsentForm:
     FormMessage: 'Vos préférences ont été enregistrées'
-    Save: 'Enregistrer'
+    Save: 'Enregistrer sélection'
+    AcceptAll: 'Accepter tous'
+    RejectAll: 'Refuser tous'
   Innoweb\CookieConsent\Model\CookieDescription:
     PLURALNAME: 'Descriptions des cookies'
     PLURALS:
